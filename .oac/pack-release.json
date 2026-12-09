@@ -2,7 +2,7 @@
   "pack": "self-as-code-pack",
   "repository": "OpsCode-ai/self-as-code-template",
   "released": "2026-12-09",
-  "hub_rev": "8ee7c04ebd5237b1a1c879fb4a12083665f7c3d3",
-  "content_id": "7a834520e5d5f9a223f7b768777e0c366afdfc1de573dd55f21fde6b1b227d15",
+  "hub_rev": "9e00e8b141ea1eb6d9a229aa5b3060a5763fb71c",
+  "content_id": "b28cadc431dd20097ff552f952b608a61ba334e92b5488ba45b2e3a72a658bb3",
   "framework_version": "0.13"
 }

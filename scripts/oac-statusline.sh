@@ -71,8 +71,21 @@ fi
 OAC_COLS="${COLUMNS:-}"
 export OAC_COLS
 
+# Windows Python writes a pipe in the local code page (cp1252 on English
+# Windows), which has no worktree or home marker: printing one raised and
+# the line went blank in every session /start opened (9 Dec 2026). Claude
+# Code reads the line as UTF-8, so Python speaks UTF-8 both ways.
+export PYTHONIOENCODING=utf-8
+
 exec $PY -c '
 import json, os, platform, re, subprocess, sys
+
+# UTF-8 in and out, whatever the code page (see PYTHONIOENCODING above).
+for _stream in (sys.stdin, sys.stdout):
+    try:
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
 
 try:
     d = json.load(sys.stdin)
@@ -212,13 +225,20 @@ def mode_token(top):
     return mode + engine
 
 
-def record_usage(mode, top, w):
+def record_usage(mode, top, w, common_dir=None):
     """One JSON file per session under ~/.claude/oac-usage/sessions/, refreshed
     while the figures move. This is the ledger oac-usage-report.py turns into
     team/<handle>/usage.md, so a business can see what its people spend.
     Writes only when something changed, never inside the repo, and never
     raises: a statusline that fails on a ledger write is a statusline that
     fails.
+
+    The repo is recorded as git sees it, not only as a folder: a session in a
+    linked worktree keeps git_common_dir and repo_root, so the report still
+    counts it for its repo after the worktree is removed. input_tokens and
+    output_tokens are what the context window holds now, not a running total;
+    transcript_path lets the report read the running totals from the session
+    transcript.
     """
     sid = d.get("session_id")
     if not sid or not re.fullmatch(r"[A-Za-z0-9._-]{4,80}", str(sid)):
@@ -233,6 +253,11 @@ def record_usage(mode, top, w):
             "session_id": sid,
             "repo": top or cwd,
             "repo_name": os.path.basename(top or cwd),
+            "git_common_dir": os.path.normpath(common_dir) if common_dir else None,
+            "repo_root": (os.path.dirname(os.path.normpath(common_dir))
+                          if common_dir and os.path.basename(os.path.normpath(common_dir)) == ".git"
+                          else (os.path.normpath(common_dir) if common_dir else None)),
+            "transcript_path": d.get("transcript_path"),
             "mode": (mode or "").split(" ")[0] or None,
             "user": os.environ.get("USER") or os.environ.get("USERNAME"),
             "git_user": git("config", "user.name", at=top) if top else None,
@@ -327,5 +352,5 @@ else:
     out = location + (" " + work_s if work_s else "") + "\n" + status_s
 
 sys.stdout.write(out)
-record_usage(mode, top, w)
+record_usage(mode, top, w, common_dir)
 '

@@ -3,12 +3,12 @@
 # under the hub's scripts, and by library-update.py, which keeps the vendored
 # sources current.
 library: 1
-updated: 2026-11-30
+updated: 2026-12-07
 sources:
   - name: carbon-icons
     kind: icons
     upstream: npm:@carbon/icons
-    version: 11.92.0
+    version: 11.93.0
     licence: Apache-2.0
     licence_file: LICENSE-carbon.txt
     path: ../assets/icons/carbon
@@ -134,7 +134,7 @@ sources:
   - name: lucide-icons
     kind: icons
     upstream: npm:lucide-static
-    version: 1.84.0
+    version: 1.88.0
     licence: ISC
     licence_file: LICENSE-lucide.txt
     path: ../assets/icons/lucide

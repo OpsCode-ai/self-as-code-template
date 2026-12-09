@@ -129,3 +129,8 @@ The statusline is a bash script, so Windows needs a bash to run it. If you
 installed Claude Code the normal way you already have Git Bash and it will work.
 If the bar stays blank after a restart, run `bash --version`. No bash means the
 line cannot run, and that is worth a message rather than a fight.
+
+If you have bash and the bar was blank only inside a session's own folder (the
+one `/start` opens), your copy is older than 9 December 2026. It broke on
+Windows when it drew the `⧉` folder mark. Take the newest template, the way
+`WORKING.md` sets out under 'Upgrading: when the template moves'.
