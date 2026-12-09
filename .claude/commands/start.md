@@ -113,7 +113,8 @@ folder has what came in.
 Every session works in its own folder, beside the repo, so nothing else on
 this laptop can save or switch something under it: not a second window, not
 a timed job. The person never types a command for this. This step does it,
-and `/done` brings the work back and closes the folder.
+and `/done` brings the work back, then asks whether to close the folder or
+keep it open.
 
 ```bash
 python3 scripts/oac-worktree.py where

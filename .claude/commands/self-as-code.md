@@ -54,6 +54,7 @@ repo except the pull requests the person agrees to at the end (ADR-125).
 | `/self-as-code check` | The always-growing checks over who they are becoming, their floor and their recent commits. Say where they are coasting rather than growing. |
 | `/self-as-code execution` | Planning the week: sort tasks, tie them to the one big leap, build the plan, propose strict time-blocks. |
 | `/self-as-code dashboard` | Their plan drawn as one page, on this laptop. Reads `self-as-code.md` and the five folders, writes `.oac/dashboard.html` and opens it. Nothing leaves the laptop. |
+| `/self-as-code journey` | Their future self journey, drawn the same way every time: the future them at the top, the road from 20 years back to today, then what keeps them on track (the days to the leap and the review, the daily steps, this week's three, the floor and the cut). Writes `.oac/journey.html` in their look and opens it. Nothing leaves the laptop. |
 | `/self-as-code voice` | How they want to sound, from three things they wrote, into `standards/voice.md`. Once; also asked the first time anything is written for them while `voice.md` is still the seed. |
 | `/self-as-code vision` | Their look, picked once from three samples drawn on one page, into `standards/brand.md`; then `vision.md`, the list of what their plan makes. Also the first time a page, a report or a dashboard is asked for while `brand.md` is still the seed. `look` also works. |
 | `/self-as-code help` | The one page: the four words to know, where things are, when. Also what you say when `/sac` is given a word it does not know. |
@@ -234,7 +235,7 @@ when a plan drops below my floor. Run the always-growing checks (future bigger t
 contribution bigger than reward, learning bigger than experience, purpose bigger than money, and
 the rest) over who I am becoming, my floor and my reviews, and tell me when I am coasting rather
 than growing. On my `next_raise` date, prompt me to run `/sac review`.
-Anything made for me (an email, a page, a report, a dashboard, an app) reads `vision.md`, `standards/voice.md`, `standards/brand.md` and the page for its kind in `standards/outputs/` first, and is shown to me before it goes anywhere. If `standards/voice.md` is still the seed, ask me the voice questions once (`/sac voice`) before writing the first thing. If `standards/brand.md` is still the seed, show me three looks once (`/sac vision`) before making the first page. If what I ask for is not in `vision.md` yet, add it there first and show me, then make it.
+Anything made for me (an email, a page, a report, a dashboard, an app) reads `vision.md`, `standards/voice.md`, `standards/brand.md` and the page for its kind in `standards/outputs/` first, and is shown to me before it goes anywhere. If `standards/voice.md` is still the seed, ask me the voice questions once (`/sac voice`) before writing the first thing. If `standards/brand.md` is still the seed, show me three looks once (`/sac vision`) before making the first page. If what I ask for is not in `vision.md` yet, add it there first and show me, then make it. Anything in `vision.md` with its own command (the dashboard, the journey) is drawn by that command, the same way every time, never made by hand.
 ```
 
 ## deploy: set up one business
@@ -363,6 +364,30 @@ browser does not open, give them the path to open themselves. Never edit the
 page by hand; it is rebuilt from the plan every time. It draws in their look
 when `standards/brand.md` is written, and plain black on white until then; if
 they ask why it is plain, offer `/sac vision`.
+
+## journey: the road from the future back to today
+
+`/self-as-code journey`, and whenever they ask for their future self journey
+in any words ('make my future self journey from vision.md' included). Run:
+
+```bash
+python3 scripts/sac-journey.py
+```
+
+Never make this page yourself, and never restyle it: it is a standard, drawn
+the same way every time, so it never comes out looking off the shelf
+(Christchurch, 19 November 2026). It reads `self-as-code.md`, this week's
+page in `projects/weeks/` and `standards/brand.md`, writes
+`.oac/journey.html` and opens it. Then say, in one line, what it shows: the
+future them at the top, the road from 20 years down to today (the space
+between two stops is time, squeezed, so the near road gets the most room),
+then the days left in the leap and to the review, the daily steps, this
+week's three, the floor and the cut, and why they exist.
+
+A stop that says 'Not written yet' is a gap in the plan, not in the page: offer
+the question that fills it (`/sac` for the ladder, `/sac week` for this
+week). If they want it to look different, the look is `standards/brand.md`
+(`/sac vision`), never this page.
 
 ## vision: pick a look, then what the plan makes
 

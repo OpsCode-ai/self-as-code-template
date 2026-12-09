@@ -60,9 +60,10 @@ session its own folder:
 - **`/start` opens a folder for the session**, beside the repo in
   `<repo>-sessions/<short>`, on your own branch, `<you>/<short>`. The status
   line shows `⧉ <short>` while you are in it. (Git calls this a worktree.)
-- **`/done` brings the work back into `main`**, closes the folder and pushes.
-  With more than one person in the business, the work reaches `main` by pull
-  request instead.
+- **`/done` brings the work back into `main`** and pushes. It says where you
+  stand first, then asks whether to close the folder or keep it open for more
+  work. With more than one person in the business, the work reaches `main` by
+  pull request instead, and the folder stays until that is merged.
 - **The main folder stays on `main` and clean.** The status line's `⌂`
   marker watches it, and only shows when something was left there.
 

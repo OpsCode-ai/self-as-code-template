@@ -12,17 +12,35 @@ Nothing you did today stays only on this laptop.
 
 ## Steps
 
-### Step 1: What changed
+### Step 1: Where you stand, then what changed
+
+Say where they stand first, in one line, before anything else:
 
 ```bash
+python3 scripts/oac-worktree.py where
 git status --porcelain
+git rev-list --count HEAD..origin/main
+```
+
+> You're in this session's folder (`<short>`, on `<branch>`): 3 files to save,
+> and up to date with main.
+
+or, with no session folder, 'You're in your main folder: 3 files to save.'
+Plain words: say 'session folder', never 'worktree'.
+
+Then the detail:
+
+```bash
 git diff --stat
 ```
 
 List what this session actually touched. Anything you cannot account for,
 leave alone and mention it. Never `git add .` or `git add -A`: stage by path.
 
-If nothing changed, say so and stop.
+If nothing changed, say so. In a session folder whose saves are already home
+in main, nothing is left to do but the question in step 7: ask it now
+('All of your work is home in main, and up to date. Close this session's
+folder, or keep it open for more work?') and stop.
 
 ### Step 2: A big piece of work?
 
@@ -196,7 +214,15 @@ back to your main folder.'
    **More than one person:** follow 'One person, then two' below instead,
    from its step 2. Their branch goes to `main` by pull request, never by a
    merge here.
-4. **Close the folder:**
+4. **Say it, then ask.** First the statement: 'All of today's work is home
+   in your main folder, and up to date.' Then the question, every time:
+
+   > Close this session's folder, or keep it open for more work?
+   >
+   > - **Close it.** Most days this is the answer
+   > - **Keep it open.** For more work on it next time
+
+   On **Close it**:
 
    ```bash
    python3 scripts/oac-worktree.py close <short>
@@ -204,6 +230,9 @@ back to your main folder.'
 
    It refuses if anything is unsaved or not home yet, and says what. Sort
    that out. Never force it.
+
+   On **Keep it open**: touch nothing, and say 'Kept `<short>`. Your next
+   `/done` asks again.'
 
 **Then push.** Say it plainly as you do it: 'Pushing today's work to GitHub,
 so it is backed up and on every device.' Git is part of the method here, so
@@ -239,7 +268,7 @@ saved, say nothing about it.
 
 ```
 Saved: {n} files. {message first line}
-Brought home to main, and the session folder closed | Kept in {short}: your next /start brings it home
+Brought home to main, and the session folder closed | Brought home to main, and {short} kept open as you asked | Kept in {short}: your next /start brings it home
 Sent to GitHub ({remote}) | Not sent: no copy on GitHub yet
 Everything else on this laptop: saved | {n} branch(es) still only here
 Your note for next time is written. Next: {roll-forward}
@@ -300,9 +329,12 @@ into `main` on their own laptop:
    On **Yes**: touch nothing. Next time, `/start` with the same name opens a
    folder on it again, where you left it.
 
-   If the pull request is still waiting for a review, do not ask, and do not
-   close the session folder. The branch stays until it merges, and the next
-   `/done` asks then.
+   If the pull request is still waiting for a review, do not close the
+   session folder (`close` would refuse: its saves are not in main yet), but
+   never go quiet about it. Say where it stands: 'Your pull request is waiting
+   for a review. Your work is saved on GitHub, and this session's folder
+   stays until it's merged. The next `/done` after the merge asks whether to
+   close it.'
 
    The next `/start` opens a fresh folder either way.
 
